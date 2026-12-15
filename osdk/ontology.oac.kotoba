@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-pry-uip
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.uipindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-pry-uip")
+  (:iri-base "https://itonami.cloud/ns/uip-industry-rule-catalog#")
+
+  (class :uip-industry-rule-catalog/IndustryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:uip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :uip-industry-rule-catalog/ruleId)
+    (:required [:uip-industry-rule-catalog/ruleId :uip-industry-rule-catalog/ruleCode :uip-industry-rule-catalog/title :uip-industry-rule-catalog/effectiveDate :uip-industry-rule-catalog/revisionCount :uip-industry-rule-catalog/isEnforced :uip-industry-rule-catalog/memberId])
+    (:invariant "Every IndustryRule must have at least one AuditLedgerEntry recording its registration or last amendment.")
+    (:meaning "governor"))
+
+  (class :uip-industry-rule-catalog/MemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:uip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :uip-industry-rule-catalog/memberId)
+    (:required [:uip-industry-rule-catalog/memberId :uip-industry-rule-catalog/legalName :uip-industry-rule-catalog/membershipTier :uip-industry-rule-catalog/joinedDate :uip-industry-rule-catalog/annualDues :uip-industry-rule-catalog/isActive])
+    (:invariant "A MemberOrganization cannot have active ComplianceFacts with severityLevel > 3 without a corresponding RegulatoryAmendment review.")
+    (:meaning "validator"))
+
+  (class :uip-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:uip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :uip-industry-rule-catalog/factId)
+    (:required [:uip-industry-rule-catalog/factId :uip-industry-rule-catalog/assessmentDate :uip-industry-rule-catalog/complianceStatus :uip-industry-rule-catalog/severityLevel :uip-industry-rule-catalog/evidenceHash :uip-industry-rule-catalog/isVerified :uip-industry-rule-catalog/memberId])
+    (:invariant "A RegulatoryAmendment cannot transition to isRatified=true unless voteCount exceeds half the total active MemberOrganization count.")
+    (:meaning "transition"))
+
+  (class :uip-industry-rule-catalog/RegulatoryAmendment
+    (:extends [:kotoba/Resource])
+    (:implements [:uip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :uip-industry-rule-catalog/amendmentId)
+    (:required [:uip-industry-rule-catalog/amendmentId :uip-industry-rule-catalog/amendmentText :uip-industry-rule-catalog/proposedDate :uip-industry-rule-catalog/ratifiedDate :uip-industry-rule-catalog/voteCount :uip-industry-rule-catalog/isRatified :uip-industry-rule-catalog/ruleId])
+    (:invariant "Once an AuditLedgerEntry has isImmutable=true, no further AuditLedgerEntry may reference it as a mutable predecessor.")
+    (:meaning "invariant"))
+
+  (class :uip-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:uip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :uip-industry-rule-catalog/ledgerEntryId)
+    (:required [:uip-industry-rule-catalog/ledgerEntryId :uip-industry-rule-catalog/actionType :uip-industry-rule-catalog/actorId :uip-industry-rule-catalog/occurredAt :uip-industry-rule-catalog/entryHash :uip-industry-rule-catalog/isImmutable :uip-industry-rule-catalog/factId :uip-industry-rule-catalog/amendmentId])
+    (:invariant "A ComplianceFact with isVerified=false must have been assessed within the last 365 days relative to the current timestamp.")
+    (:meaning "validator"))
+
+  (relation :uip-industry-rule-catalog/memberSubjectToRule
+    (:from :uip-industry-rule-catalog/MemberOrganization)
+    (:to :uip-industry-rule-catalog/IndustryRule)
+    (:foreign-key :uip-industry-rule-catalog/memberId))
+
+  (relation :uip-industry-rule-catalog/ruleAmendedBy
+    (:from :uip-industry-rule-catalog/IndustryRule)
+    (:to :uip-industry-rule-catalog/RegulatoryAmendment)
+    (:foreign-key :uip-industry-rule-catalog/ruleId))
+
+  (relation :uip-industry-rule-catalog/memberAssessedFor
+    (:from :uip-industry-rule-catalog/MemberOrganization)
+    (:to :uip-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :uip-industry-rule-catalog/memberId))
+
+  (relation :uip-industry-rule-catalog/complianceFactAuditedBy
+    (:from :uip-industry-rule-catalog/ComplianceFact)
+    (:to :uip-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :uip-industry-rule-catalog/factId))
+
+  (relation :uip-industry-rule-catalog/amendmentRecordedIn
+    (:from :uip-industry-rule-catalog/RegulatoryAmendment)
+    (:to :uip-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :uip-industry-rule-catalog/amendmentId))
+
+  (action :uip-industry-rule-catalog/register-industry-rule
+    (:target :uip-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new self-regulatory rule in the UIP catalog with initial metadata and effective date."))
+
+  (action :uip-industry-rule-catalog/enroll-member-organization
+    (:target :uip-industry-rule-catalog/MemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enrolls a new business entity or professional body as a UIP member and assigns a membership tier."))
+
+  (action :uip-industry-rule-catalog/record-compliance-assessment
+    (:target :uip-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a compliance or non-compliance finding for a member against a specific industry rule."))
+
+  (action :uip-industry-rule-catalog/ratify-regulatory-amendment
+    (:target :uip-industry-rule-catalog/RegulatoryAmendment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ratifies a proposed amendment to an existing industry rule following assembly vote."))
+
+  (action :uip-industry-rule-catalog/seal-audit-ledger-entry
+    (:target :uip-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals and makes immutable an audit ledger entry after verification of its hash integrity."))
+
+)

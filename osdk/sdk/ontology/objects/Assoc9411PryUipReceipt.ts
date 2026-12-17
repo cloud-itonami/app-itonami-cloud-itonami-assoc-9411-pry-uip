@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Assoc9411PryUipSchemeEntry } from './Assoc9411PryUipSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryAmendment {
+export namespace Assoc9411PryUipReceipt {
   export type PropertyKeys =
-    | 'amendmentId'
-    | 'amendmentText'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRatified'
-    | 'proposedDate'
-    | 'ratifiedDate'
-    | 'ruleId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'voteCount';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly amendedRule: $SingleLinkAccessor<IndustryRule>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411PryUipSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmendmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amendmentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'AmendmentText'
-     */
-    readonly amendmentText: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,27 +70,39 @@ export namespace RegulatoryAmendment {
     /**
      *   property status: active
      *
-     *   display name: 'IsRatified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRatified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedDate'
+     *   display name: 'ReceiptId'
      */
-    readonly proposedDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RatifiedDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ratifiedDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'RootCid'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace RegulatoryAmendment {
     /**
      *   property status: active
      *
-     *   display name: 'VoteCount'
+     *   display name: 'VerifiedAt'
      */
-    readonly voteCount: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryAmendment, RegulatoryAmendment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411PryUipReceipt, Assoc9411PryUipReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAmendment.Props = keyof RegulatoryAmendment.Props,
-  > = $Osdk.Instance<RegulatoryAmendment, OPTIONS, K>;
+    K extends keyof Assoc9411PryUipReceipt.Props = keyof Assoc9411PryUipReceipt.Props,
+  > = $Osdk.Instance<Assoc9411PryUipReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAmendment.Props = keyof RegulatoryAmendment.Props,
+    K extends keyof Assoc9411PryUipReceipt.Props = keyof Assoc9411PryUipReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryAmendment extends $ObjectTypeDefinition {
+export interface Assoc9411PryUipReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryAmendment';
-  primaryKeyApiName: 'amendmentId';
+  apiName: 'Assoc9411PryUipReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryAmendment.ObjectSet;
-    props: RegulatoryAmendment.Props;
-    linksType: RegulatoryAmendment.Links;
-    strictProps: RegulatoryAmendment.StrictProps;
-    requiredProps: 'amendmentId';
-    apiName: 'RegulatoryAmendment';
-    description: 'An amendment or revision to an existing industry rule within the UIP catalog.';
-    displayName: 'Regulatory Amendment';
+    objectSet: Assoc9411PryUipReceipt.ObjectSet;
+    props: Assoc9411PryUipReceipt.Props;
+    linksType: Assoc9411PryUipReceipt.Links;
+    strictProps: Assoc9411PryUipReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411PryUipReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-PRY-UIP.';
+    displayName: 'ASSOC-9411-PRY-UIP Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,24 @@ export interface RegulatoryAmendment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      amendedRule: $ObjectMetadata.Link<IndustryRule, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411PryUipSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'amendmentId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmendmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      amendmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AmendmentText'
-       */
-      amendmentText: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +205,39 @@ export interface RegulatoryAmendment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRatified'
+       *   display name: 'OntologyVerificationState'
        */
-      isRatified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedDate'
+       *   display name: 'ReceiptId'
        */
-      proposedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RatifiedDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      ratifiedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'RootCid'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface RegulatoryAmendment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VoteCount'
+       *   display name: 'VerifiedAt'
        */
-      voteCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryAmendment';
+    rid: 'ri.Assoc9411PryUipReceipt';
     status: 'ACTIVE';
-    titleProperty: 'amendmentId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryAmendment = {
+export const Assoc9411PryUipReceipt = {
   type: 'object',
-  apiName: 'RegulatoryAmendment',
+  apiName: 'Assoc9411PryUipReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'amendmentId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryAmendment',
+    rid: 'ri.Assoc9411PryUipReceipt',
   },
-} satisfies RegulatoryAmendment & { internalDoNotUseMetadata: { rid: string } } as RegulatoryAmendment;
+} satisfies Assoc9411PryUipReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411PryUipReceipt;

@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace ratifyRegulatoryAmendment {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amendmentId: {
-      displayName: 'AmendmentId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    amendmentText: {
-      displayName: 'AmendmentText';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,26 +59,32 @@ export namespace ratifyRegulatoryAmendment {
       nullable: false;
       type: 'string';
     };
-    isRatified: {
-      displayName: 'IsRatified';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    proposedDate: {
-      displayName: 'ProposedDate';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    ratifiedDate: {
-      displayName: 'RatifiedDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    ruleId: {
-      displayName: 'RuleId';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -83,21 +101,19 @@ export namespace ratifyRegulatoryAmendment {
       nullable: false;
       type: 'string';
     };
-    voteCount: {
-      displayName: 'VoteCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Ratifies a proposed amendment to an existing industry rule following assembly vote.
+   * Deterministically register a ASSOC-9411-PRY-UIP concept node from the official codebook.
    */
   export interface Params {
-    readonly amendmentId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly amendmentText: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,87 +123,89 @@ export namespace ratifyRegulatoryAmendment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRatified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly proposedDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ratifiedDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly voteCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ratifies a proposed amendment to an existing industry rule following assembly vote.
+     * Deterministically register a ASSOC-9411-PRY-UIP concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: ratifyRegulatoryAmendment.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<ratifyRegulatoryAmendment.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Ratifies a proposed amendment to an existing industry rule following assembly vote.
+ * Deterministically register a ASSOC-9411-PRY-UIP concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} amendmentId
- * @param {ActionParam.PrimitiveType<"string">} amendmentText
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRatified]
- * @param {ActionParam.PrimitiveType<"timestamp">} proposedDate
- * @param {ActionParam.PrimitiveType<"timestamp">} ratifiedDate
- * @param {ActionParam.PrimitiveType<"string">} [ruleId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [voteCount]
  */
-export interface ratifyRegulatoryAmendment extends ActionDefinition<ratifyRegulatoryAmendment.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'ratifyRegulatoryAmendment';
-    description: 'Ratifies a proposed amendment to an existing industry rule following assembly vote.';
-    displayName: 'Ratify Regulatory Amendment';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ASSOC-9411-PRY-UIP concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      RegulatoryAmendment: {
+      Assoc9411PryUipConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: ratifyRegulatoryAmendment.ParamsDefinition;
-    rid: 'ri.action.ratify-regulatory-amendment';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'ratify-regulatory-amendment';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: ratifyRegulatoryAmendment.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'ratifyRegulatoryAmendment';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'ratify-regulatory-amendment';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const ratifyRegulatoryAmendment: ratifyRegulatoryAmendment = {
-  apiName: 'ratifyRegulatoryAmendment',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'ratify-regulatory-amendment',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

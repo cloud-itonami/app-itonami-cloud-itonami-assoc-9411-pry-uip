@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-pry-uip" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-94-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.uipindustryrulecatalog" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.assoc9411pryuip" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiAssoc9411PryUi" as const;
-export const ONTOLOGY_DISPLAY_NAME = "UIP Industry Self-Regulatory Rule Catalog" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for tracking industry self-regulatory rules, membership obligations, and compliance facts of the Unión Industrial Paraguaya (UIP) under ISIC 9411." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/uip-industry-rule-catalog-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ASSOC-9411-PRY-UIP Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ASSOC-9411-PRY-UIP: cloud-itonami-assoc-9411-pry-uip" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "assoc9411PryUipToRepositoryAnchor",
+    "fromObject": "Assoc9411PryUipSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "assoc9411PryUipToCanonicalParent",
+    "fromObject": "Assoc9411PryUipSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
+export const SDK_PACKAGE_NAME = "@itonami/assoc-9411-pry-uip-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "IndustryRule": "ruleId",
-  "MemberOrganization": "memberId",
-  "ComplianceFact": "factId",
-  "RegulatoryAmendment": "amendmentId",
-  "AuditLedgerEntry": "ledgerEntryId"
+  "Assoc9411PryUipSchemeEntry": "schemeEntryId",
+  "Assoc9411PryUipConceptNode": "conceptNodeId",
+  "Assoc9411PryUipCrosswalkEdge": "crosswalkEdgeId",
+  "Assoc9411PryUipReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-industry-rule": {
-    "objectType": "IndustryRule",
-    "primaryKey": "ruleId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Assoc9411PryUipSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "enroll-member-organization": {
-    "objectType": "MemberOrganization",
-    "primaryKey": "memberId"
+  "register-concept-node": {
+    "objectType": "Assoc9411PryUipConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-compliance-assessment": {
-    "objectType": "ComplianceFact",
-    "primaryKey": "factId"
-  },
-  "ratify-regulatory-amendment": {
-    "objectType": "RegulatoryAmendment",
-    "primaryKey": "amendmentId"
-  },
-  "seal-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Assoc9411PryUipCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
